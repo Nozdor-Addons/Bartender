@@ -87,6 +87,11 @@ function BagBar:FeedButtons()
 	end
 
 	if not self.config.onebag then
+		-- сумка для реагентов (NOZDOR) — левее 4-й сумки, как на стоковой панели
+		if CharacterReagentBag0Slot and IsReagentBagSupported and IsReagentBagSupported() then
+			table_insert(self.buttons, CharacterReagentBag0Slot)
+			count = count + 1
+		end
 		table_insert(self.buttons, CharacterBag3Slot)
 		table_insert(self.buttons, CharacterBag2Slot)
 		table_insert(self.buttons, CharacterBag1Slot)
@@ -98,6 +103,8 @@ function BagBar:FeedButtons()
 
 	for i,v in pairs(self.buttons) do
 		v:SetParent(self)
+		-- стоковая панель может держать кнопки сумок в своём масштабе
+		v:SetScale(1)
 		v:Show()
 		if v ~= KeyRingButton then
 			v:SetNormalTexture("")
