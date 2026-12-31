@@ -84,6 +84,10 @@ local DefaultStanceMap = setmetatable({}, { __index = function(t,k)
 		newT = {
 			{ id = "metamorphosis", name = GetSpellInfo(59672), index = 2, type = "form"},
 		}
+	elseif k == "DEMONHUNTER" then
+		newT = {
+			{ id = "metamorphosis", name = GetSpellInfo(371099) or GetSpellInfo(371710), index = 1, type = "form"},
+		}
 	end
 	rawset(t, k, newT)
 
